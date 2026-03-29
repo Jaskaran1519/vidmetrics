@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VidMetrics — Intelligence for YouTube Creators
 
-## Getting Started
+VidMetrics is a modern, high-performance web application designed to help enterprise creators and agencies instantly analyze competitor video performance without leaving their dashboard.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Deep Channel Analytics:** Paste any YouTube channel URL and instantly extract their entire catalog's performance metrics.
+- **Competition Radar:** Automatically discover similar channels in a specific niche using our parallel-fetching algorithm to benchmark baseline stats against 10+ competitors.
+- **Custom Calculated Metrics:**
+  - _Viral Score (0-100)_: Algorithmically balances recent view speed (70%) with audience engagement (30%) to highlight hot content.
+  - _Engagement Rate_: Instantly see exactly what percentage of viewers actually liked or commented on the videos.
+- **Best Time to Post Heatmap:** Automatically plots the channel's top videos against publish days to determine the empirically best day to upload.
+- **Export to CSV:** Download all generated intelligence metrics straight to your local machine for external client reporting.
+- **Fully Responsive & Polished:** Beautiful dark-mode UI with glassmorphism touches, mobile-first responsive scaling, and interactive Recharts visualizations.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework:** Next.js 15 (App Router) + React 19
+- **State Management:** Redux Toolkit
+- **Styling:** Tailwind CSS v4 + global CSS variables
+- **Components:** shadcn/ui + Base UI
+- **Authentication:** Clerk Auth
+- **Charting:** Recharts
+- **Data Source:** YouTube Data API v3 + Serper Search API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ Local Setup Instructions
 
-## Learn More
+1. **Clone the repository:**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   git clone https://github.com/Jaskaran1519/vidmetrics.git
+   cd vidmetrics
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Install dependencies:**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Set up Environment Variables:**
+   Create a `.env.local` file in the root directory and copy paste the base credentials from `.env.example`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Run the Development Server:**
+   run `npm run dev`.
+   Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🧠 Build Approach & AI Workflow
+
+I built this project with a strong "Vibe Coding" philosophy—emphasizing speed, intuition, and heavy leveraging of AI tools to rapidly iterate from concept to a polished MVP.
+
+My process involved:
+
+1. **Architecture First:** Establishing a solid structural foundation using Next.js App Router and Redux Toolkit to handle parallel YouTube API states gracefully before building custom components.
+2. **AI-Assisted Iteration:** Using AI agents (like Cursor/Gemini) to quickly generate boilerplate Shadcn components, draft complex Recharts implementations, and refactor Tailwind responsive grid layouts.
+3. **Product-Led Additions:** Rather than just stopping at a generic data table, I implemented extra quality-of-life additions like the "Best Time to Post" heatmap chart, the custom-built "Viral Score" algorithm to give instant qualitative feedback to the user, and the CSV export button because I knew enterprise agencies prioritize sharable reporting.
+4. **Ruthless Execution:** Focused strictly on shipping features that look premium and function flawlessly without over-engineering backend databases (falling back safely to Redux state and direct external API hits).

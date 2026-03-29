@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Search, Loader2, Video, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ import { MetricsChart } from "@/components/MetricsChart";
 import { BestTimeToPost } from "@/components/BestTimeToPost";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function ResearchPage() {
+function ResearchContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const dispatch = useAppDispatch();
@@ -236,5 +236,17 @@ export default function ResearchPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ResearchPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex min-h-[50vh] items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-brand" />
+      </div>
+    }>
+      <ResearchContent />
+    </Suspense>
   );
 }
