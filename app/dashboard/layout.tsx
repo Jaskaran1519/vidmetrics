@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { UserButton } from "@clerk/nextjs";
-import { Search, Radar, Play, PanelLeftClose, PanelLeft, Menu } from "lucide-react";
+import { UserButton, useClerk } from "@clerk/nextjs";
+import { Search, Radar, Play, PanelLeftClose, PanelLeft, Menu, LogOut } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const { signOut } = useClerk();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -72,7 +73,7 @@ export default function DashboardLayout({
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 py-4 px-2 space-y-1">
+        <nav className="flex-1 py-4 px-2 flex flex-col gap-1 overflow-y-auto">
           {navItems.map((item) => {
             const isActive = pathname.startsWith(item.href);
             return (
@@ -92,6 +93,19 @@ export default function DashboardLayout({
               </Link>
             );
           })}
+          
+          <div className="mt-auto pt-4">
+            <button
+              onClick={() => signOut({ redirectUrl: '/' })}
+              className={cn(
+                "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 min-h-[44px]",
+                "text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive"
+              )}
+            >
+              <LogOut className="w-5 h-5 shrink-0" />
+              {!collapsed && <span>Logout</span>}
+            </button>
+          </div>
         </nav>
 
         {/* Footer */}

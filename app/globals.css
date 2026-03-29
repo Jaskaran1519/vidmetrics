@@ -153,3 +153,42 @@
   backdrop-filter: blur(24px);
   border: 1px solid oklch(1 0 0 / 12%);
 }
+
+/* Force Clerk Authentication UI Dark Mode Override */
+.cl-headerTitle,
+.cl-headerSubtitle,
+.cl-dividerText,
+.cl-socialButtonsBlockButtonText,
+.cl-formFieldLabel,
+.cl-footerActionText,
+.cl-identityPreviewText,
+.cl-userButtonPopoverCard * {
+  color: #ffffff !important;
+}
+
+.cl-rootBox,
+.cl-card {
+  color: #ffffff !important;
+}
+
+.cl-formFieldInput {
+  background-color: #171717 !important;
+  color: #ffffff !important;
+  border: 1px solid #3f3f46 !important;
+}
+
+.cl-socialButtonsBlockButton {
+  background-color: #171717 !important;
+  border: 1px solid #3f3f46 !important;
+  color: #ffffff !important;
+}
+
+.cl-internal-phg67a, /* Common Fallback target */
+.cl-card {
+  background-color: #0f0a1a !important;
+  border: 1px solid #27272a !important;
+}
+
+.cl-footerActionLink {
+  color: #7c3aed !important;
+}
