@@ -1,0 +1,85 @@
+﻿
+> vidmetrics@0.1.0 lint
+> eslint
+
+
+D:\vidmetrics\app\dashboard\competition\page.tsx
+   5:10  warning  'Search' is defined but never used                               @typescript-eslint/no-unused-vars
+  84:53  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  84:66  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+D:\vidmetrics\app\dashboard\research\page.tsx
+  24:58  warning  'videosError' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  30:7   error    Error: Cannot access variable before it is declared
+
+`handleAnalyze` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\vidmetrics\app\dashboard\research\page.tsx:30:7
+  28 |     if (urlFromQuery && urlFromQuery !== urlInput) {
+  29 |       setUrlInput(urlFromQuery);
+> 30 |       handleAnalyze(urlFromQuery);
+     |       ^^^^^^^^^^^^^ `handleAnalyze` accessed before it is declared
+  31 |     }
+  32 |   }, [searchParams]);
+  33 |
+
+D:\vidmetrics\app\dashboard\research\page.tsx:34:3
+  32 |   }, [searchParams]);
+  33 |
+> 34 |   const handleAnalyze = async (urlToAnalyze: string) => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |     if (!urlToAnalyze.trim()) return;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 36 |     
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |   };
+     | ^^^^^ `handleAnalyze` is declared here
+  53 |
+  54 |   const onSubmit = (e: React.FormEvent) => {
+  55 |     e.preventDefault();  react-hooks/immutability
+  32:6   warning  React Hook useEffect has missing dependencies: 'handleAnalyze' and 'urlInput'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/exhaustive-deps
+  97:31  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            react/no-unescaped-entities
+
+D:\vidmetrics\components\FilterBar.tsx
+  34:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  49:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  64:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\vidmetrics\components\MetricsChart.tsx
+  7:3  warning  'AreaChart' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\vidmetrics\components\VideoTable.tsx
+  6:49  warning  'Play' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\vidmetrics\lib\ReduxProvider.tsx
+  13:8   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\vidmetrics\lib\ReduxProvider.tsx:13:8
+  11 | }) {
+  12 |   const storeRef = useRef<AppStore | null>(null);
+> 13 |   if (!storeRef.current) {
+     |        ^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  14 |     storeRef.current = makeStore();
+  15 |   }
+  16 |
+
+To initialize a ref only once, check that the ref is null with the pattern `if (ref.current == null) { ref.current = ... }`  react-hooks/refs
+  17:27  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\vidmetrics\lib\ReduxProvider.tsx:17:27
+  15 |   }
+  16 |
+> 17 |   return <Provider store={storeRef.current}>{children}</Provider>;
+     |                           ^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  18 | }
+  19 |                                                                                                                                                                   react-hooks/refs
+
+Γ£û 14 problems (9 errors, 5 warnings)
+
